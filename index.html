@@ -92,8 +92,22 @@ h1 {
     transition: transform .35s ease;
 }
 
-.foto:hover svg {
+/*.foto:hover svg {
     animation: latidoHover .8s infinite;
+}*/
+
+.heart-svg path {
+    transform-origin: center;
+    animation: latidoBorde 1.2s infinite ease-in-out;
+}
+
+@keyframes latidoBorde {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.06);
+    }
 }
 
 .foto svg {
