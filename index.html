@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Feliz Cumpleaños 💜</title>
+
+<style>
+:root {
+    --morado1:#6a0dad;
+    --morado2:#9b5de5;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(135deg, var(--morado1), var(--morado2));
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Segoe UI', sans-serif;
+    overflow: hidden; /* 🚫 sin scroll */
+}
+
+/* 🎂 CARD */
+.card {
+     max-height: 92vh;          /* 👈 nunca más grande que la pantalla */
+    background: rgba(255, 255, 255, 0.97);
+   padding: 22px 18px;        /* reducimos padding */
+    border-radius: 32px;
+    text-align: center;
+    width: min(92%, 420px);
+    box-shadow:
+        0 25px 60px rgba(0,0,0,.35),
+        inset 0 0 0 4px rgba(155,93,229,.15);
+    animation: aparecer 1.8s ease;
+    position: relative;
+}
+
+/* ✨ brillo cumpleañero */
+.card::before {
+    content: "";
+    position: absolute;
+    inset: -2px;
+    border-radius: 34px;
+    background: linear-gradient(120deg, transparent, rgba(155,93,229,.4), transparent);
+    animation: brillo 4s linear infinite;
+    pointer-events: none;
+}
+
+h1 {
+    color: var(--morado1);
+    font-size: clamp(1.6rem, 4vw, 2.2rem);
+    margin-bottom: 10px;
+}
+
+.corazon-grande {
+    font-size: 60px;
+    animation: latido 1.5s infinite;
+    margin: 10px 0 20px;
+}
+
+.corazon-inline {
+    display: inline-block;
+    font-size: 1em;           /* MISMO tamaño que el texto */
+    margin-left: 6px;
+    animation: latido 1.5s infinite;
+    vertical-align: middle;
+}
+
+.foto {
+     width: min(200px, 60vw);
+    aspect-ratio: 1/1;
+    margin: 0 auto 18px;
+    overflow: visible; /* importante */
+    border: none;      /* quitamos el borde de atrás */
+    box-shadow: none;  /* quitamos sombra del cuadro */
+     margin-bottom: 14px;
+}
+
+.foto img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    image-rendering: auto;
+    backface-visibility: hidden;
+    transform: translateZ(0);
+    transition: transform .35s ease;
+}
+
+.foto:hover svg {
+    animation: latidoHover .8s infinite;
+}
+
+.foto svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+/* ✍ texto */
+p {
+    color: #444;
+    font-size: clamp(.9rem, 3.5vw, 1rem);
+    line-height: 1.5;
+     margin-bottom: 12px;
+}
+
+.firma {
+    font-style: italic;
+    color: var(--morado1);
+    font-size: .95rem;
+}
+
+/* 💜 corazones flotantes */
+.heart {
+    position: absolute;
+    font-size: 18px;
+    animation: flotar 6s linear;
+    opacity: .8;
+}
+
+/* 🎞 animaciones */
+@keyframes flotar {
+    0% { transform: translateY(100vh); opacity:0 }
+    50% { opacity:.9 }
+    100% { transform: translateY(-10vh); opacity:0 }
+}
+
+@keyframes aparecer {
+    from { opacity:0; transform: scale(.85) }
+    to { opacity:1; transform: scale(1) }
+}
+
+@keyframes latido {
+    0%,100% { transform: scale(1) }
+    50% { transform: scale(1.2) }
+}
+
+@keyframes latidoHover {
+    0%,100% { transform: scale(1) }
+    50% { transform: scale(1.08) }
+}
+
+@keyframes brillo {
+    0% { opacity:.3 }
+    50% { opacity:.8 }
+    100% { opacity:.3 }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+   <h1>
+  Feliz Cumpleaños, Mi Amor
+  <span class="corazon-inline">💜</span>
+</h1>
+    
+
+    <div class="foto">
+      <svg viewBox="0 0 512 512" width="100%" height="100%" class="heart-svg">
+  <defs>
+    <clipPath id="heartClip">
+      <path d="M256 464 C256 464 32 304 32 160 C32 88 88 32 160 32 C208 32 256 80 256 80 C256 80 304 32 352 32 C424 32 480 88 480 160 C480 304 256 464 256 464 Z"/>
+    </clipPath>
+  </defs>
+
+  <!-- IMAGEN -->
+  <image
+    href="nosotros.jpg"
+    width="512"
+    height="512"
+    clip-path="url(#heartClip)"
+    preserveAspectRatio="xMidYMid slice"
+  />
+
+  <!-- BORDE DEL CORAZÓN -->
+  <path
+    d="M256 464 C256 464 32 304 32 160 C32 88 88 32 160 32 C208 32 256 80 256 80 C256 80 304 32 352 32 C424 32 480 88 480 160 C480 304 256 464 256 464 Z"
+    fill="none"
+    stroke="#9b5de5"
+    stroke-width="12"
+  />
+</svg>
+    </div>
+    <p>
+        Hoy no celebra el tiempo, celebra el mundo por haberte recibido.
+    </p>
+
+    <p>
+        Gracias por existir, por sonreír como lo haces y por hacer de mi vida un lugar más bonito desde que llegaste.<br><br>
+        Que este nuevo año te regale sueños cumplidos, momentos eternos y la certeza de que eres profundamente amada.<br><br>
+
+        Ptt: Aun trato de que siempre te sientas amada
+    </p>
+
+    <div class="firma">
+        Con todo mi corazón 💜<br>
+        — Siempre contigo
+    </div>
+</div>
+
+<script>
+function crearCorazon() {
+    const h = document.createElement("div");
+    h.className = "heart";
+    h.innerHTML = "💜";
+    h.style.left = Math.random()*100+"vw";
+    h.style.fontSize = (Math.random()*16+14)+"px";
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),6000);
+}
+setInterval(crearCorazon,350);
+</script>
+
+</body>
+</html>
